@@ -1,0 +1,7 @@
+target/
+chroma_db_1x/
+chroma_db_backup_chroma1x_2/
+*.log
+chat_history.json
+day6_cache.json
+.env

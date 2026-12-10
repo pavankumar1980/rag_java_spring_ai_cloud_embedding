@@ -1,0 +1,3240 @@
+[
+  {
+    "path": "App.tsx",
+    "file": {
+      "file_name": "/mnt/data/src/App.tsx",
+      "storage_handle": "",
+      "storage_type": "BASE64"
+    }
+  },
+  {
+    "path": "index.css",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_316603245391/ee6920a1de45/index.css",
+      "storage_handle": "",
+      "storage_type": "BASE64",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1215394797689743,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451661031367916,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451727928027893,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451728241361195,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451744324692920,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451744714692881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451744771359542,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1451744791359540,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1452634997937186,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1454754827725203,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1454755047725181,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456536244213728,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558600878159,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558604211492,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558624211490,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558627544823,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558640878155,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558670878152,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558677544818,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456558687544817,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560000878019,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560010878018,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560014211351,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560020878017,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560024211350,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560037544682,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560067544679,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456560100878009,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456586704208682,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456586877541998,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456601717540514,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456601897540496,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456605640873455,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456605814206771,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456613110872708,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456613400872679,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456616244205728,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456623297538356,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456623474205005,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456702567530429,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456703194197033,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456703197530366,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456703200863699,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456703874196965,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456703877530298,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711204196232,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711207529565,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711210862898,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711214196231,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711217529564,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711220862897,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711224196230,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711227529563,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711230862896,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711234196229,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711237529562,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711240862895,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711244196228,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711247529561,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711250862894,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711254196227,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711257529560,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1456711260862893,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457978767402809,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457978770736142,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457978774069475,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979037402782,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979040736115,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979044069448,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979047402781,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979050736114,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979054069447,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979057402780,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979060736113,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979064069446,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979067402779,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979070736112,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979074069445,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979077402778,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979080736111,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979084069444,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979087402777,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979090736110,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457979094069443,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988154068537,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988157401870,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988160735203,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988164068536,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988167401869,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988170735202,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988174068535,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988177401868,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988180735201,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988184068534,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988187401867,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988190735200,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988194068533,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988197401866,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988200735199,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988204068532,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988207401865,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988210735198,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988214068531,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988217401864,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988220735197,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988224068530,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988227401863,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988230735196,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988234068529,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988237401862,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988240735195,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988244068528,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988247401861,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988250735194,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988254068527,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988257401860,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988260735193,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988264068526,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988267401859,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988270735192,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988274068525,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988277401858,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988534068499,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988537401832,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988540735165,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988544068498,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988547401831,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988550735164,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988554068497,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988557401830,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988560735163,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988564068496,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988567401829,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988570735162,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988574068495,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988577401828,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988580735161,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988584068494,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988587401827,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457988590735160,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994850734534,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994854067867,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994857401200,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994860734533,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994864067866,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994867401199,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994870734532,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994874067865,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994877401198,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994880734531,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994884067864,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994887401197,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994890734530,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994894067863,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994897401196,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994900734529,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994904067862,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994907401195,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994910734528,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994914067861,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994917401194,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994920734527,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994924067860,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994927401193,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994930734526,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994934067859,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994937401192,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994940734525,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994944067858,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994947401191,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994950734524,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994954067857,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994957401190,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994960734523,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994964067856,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994967401189,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994970734522,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994974067855,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994977401188,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994980734521,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994984067854,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994987401187,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994990734520,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994994067853,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457994997401186,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995000734519,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995004067852,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995007401185,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995010734518,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995014067851,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995017401184,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995020734517,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995024067850,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995027401183,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995030734516,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995034067849,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995037401182,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995040734515,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995044067848,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995047401181,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995050734514,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995054067847,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995057401180,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995060734513,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995064067846,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995067401179,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995070734512,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995074067845,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995077401178,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995080734511,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995084067844,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995087401177,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995090734510,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995094067843,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995097401176,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995100734509,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995104067842,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995107401175,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995110734508,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995114067841,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995117401174,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995120734507,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995124067840,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995127401173,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995130734506,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995134067839,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995137401172,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995140734505,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995144067838,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995147401171,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995150734504,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1457995154067837,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097820724237,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097824057570,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097827390903,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097830724236,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097834057569,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097837390902,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097840724235,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097844057568,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097847390901,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097850724234,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097854057567,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097857390900,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097860724233,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097864057566,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097867390899,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097870724232,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458097874057565,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098497390836,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098500724169,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098504057502,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098507390835,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098510724168,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098514057501,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098517390834,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098520724167,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098524057500,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098527390833,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098530724166,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098534057499,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098537390832,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098540724165,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098544057498,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098547390831,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098550724164,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458098554057497,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105810723438,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105814056771,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105817390104,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105820723437,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105824056770,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105827390103,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105830723436,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105834056769,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105837390102,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105840723435,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105844056768,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105847390101,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105850723434,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105854056767,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105857390100,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105860723433,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105864056766,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105867390099,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458105870723432,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458176757383010,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458176760716343,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1458185204048832,
+            "fbtype": 106202
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 2603589190053071,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 2898282157325756,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 3414212002118828,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "http://cloudspress.com/download-python-3-11-for-windows-install-guide-and-version-caveat/"
+        },
+        {
+          "type": "url",
+          "value": "http://csgitlab.whu.edu.cn/HeTianci/StudyingSpace/-/commit/49441d50c5ee74021f6e4180a59dabea492d2d52"
+        },
+        {
+          "type": "url",
+          "value": "http://docs.lancedb.com/oss/v0-42-0/integrations/embedding/nvidia"
+        },
+        {
+          "type": "url",
+          "value": "http://docs.spring.io/spring-ai/reference/api/embeddings.html"
+        },
+        {
+          "type": "url",
+          "value": "https://aclanthology.org/2026.acl-long.1384.pdf"
+        },
+        {
+          "type": "url",
+          "value": "https://aiagentstore.ai/ai-models/nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "type": "url",
+          "value": "https://androidexperto.com/how-to-exclude-a-bean-from-loading-in-spring-framework/"
+        },
+        {
+          "type": "url",
+          "value": "https://ankurm.com/git.app/asmhatre/spring-ai/commits/branch/main"
+        },
+        {
+          "type": "url",
+          "value": "https://ankurm.com/git.app/asmhatre/spring-ai/commits/commit/0bb301d36155b60a7ee4f7962c0be04e37b46743"
+        },
+        {
+          "type": "url",
+          "value": "https://archon-eight.vercel.app/spring-boot/spring-ai"
+        },
+        {
+          "type": "url",
+          "value": "https://arxiv.org/pdf/2608.10644v1"
+        },
+        {
+          "type": "url",
+          "value": "https://arxiv.org/pdf/2610.03199"
+        },
+        {
+          "type": "url",
+          "value": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+        },
+        {
+          "type": "url",
+          "value": "https://bell-sw.com/blog/creating-a-bot-for-documentation-assistance-with-spring-ai-and-unstructured-io/"
+        },
+        {
+          "type": "url",
+          "value": "https://big-agi.com/nvidia"
+        },
+        {
+          "type": "url",
+          "value": "https://brev.nvidia.com/environment/new/public"
+        },
+        {
+          "type": "url",
+          "value": "https://bugs.openjdk.org/browse/JDK-8354299"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/agentic-tools"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/blueprints"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/explore/discover"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview%5C&orderBy=weightPopular%3ADESC"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview%5C&orderBy=weightPopular%3ADESC&label=long-context"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?filters=usecase%3Ausecase_rag"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?label=Nemotron+Retriever"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?label=long+context"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?label=reranking"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/models?pageSize=96"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia/nemotron-3-embed-1b/apireference"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia/nemotron-3_5-embed-1b/modelcard"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b/apireference"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b/modelcard"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b/modelcard?modal=integrate-nim&hosted_api=true"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/playbooks"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/search/models?filters=publisher%3Anvidia&q=Nemotron&ncid=no-ncid"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/search?categories=models&q=Nemotron"
+        },
+        {
+          "type": "url",
+          "value": "https://build.nvidia.com/search?source=post_page-----e48d072d1cb4---------------------------------------&label=Nemotron"
+        },
+        {
+          "type": "url",
+          "value": "https://coddy.tech/docs/python/install-python"
+        },
+        {
+          "type": "url",
+          "value": "https://code-examples.net/en/q/4be89b9/fixing-received-an-invalid-status-line-with-c-httpclient-and-http-2"
+        },
+        {
+          "type": "url",
+          "value": "https://codegenomeproject.org/recipes/io.moderne.java.spring.ai2.UpgradeSpringAi_2_0"
+        },
+        {
+          "type": "url",
+          "value": "https://codewiki.google/github.com/spring-projects/spring-ai"
+        },
+        {
+          "type": "url",
+          "value": "https://community.crewai.com/t/unable-to-install-crewai-in-venv-with-python-3-12-facing-error-failed-building-wheel-for-chroma-hnswlib/4192"
+        },
+        {
+          "type": "url",
+          "value": "https://cookbook.chromadb.dev/core/storage-layout/"
+        },
+        {
+          "type": "url",
+          "value": "https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16/api"
+        },
+        {
+          "type": "url",
+          "value": "https://deepwiki.com/abidsaudagar/Private-Chatbot/5.1-database-schema-and-collections"
+        },
+        {
+          "type": "url",
+          "value": "https://deepwiki.com/habuma/spring-ai-examples/6.2-vector-stores"
+        },
+        {
+          "type": "url",
+          "value": "https://deepwiki.com/kousen/springaiexamples/2.1-dependencies-and-spring-ai-configuration"
+        },
+        {
+          "type": "url",
+          "value": "https://deepwiki.com/spectredxxx/spring-ai/4.4-chroma-vector-store"
+        },
+        {
+          "type": "url",
+          "value": "https://dev.classmethod.jp/en/articles/dgx-spark-nemotron3-ultra-nvidia-api/"
+        },
+        {
+          "type": "url",
+          "value": "https://developer.nvidia.com/contact"
+        },
+        {
+          "type": "url",
+          "value": "https://developer.nvidia.com/legal/terms"
+        },
+        {
+          "type": "url",
+          "value": "https://digitalcorpora.org/corpora/file-corpora/cc-main-2021-31-pdf-untruncated/"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3-embed-1b-infer"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-embed-1b"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-embed-8b-infer"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-rerank-8b"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/nemo-framework/user-guide/25.04/deployment/llm/nemo_models/optimized/index.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/nim/nemo-retriever/embedding/latest/support-matrix.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/nim/nemo-retriever/embedding/latest/use-the-api-openai.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/nim/nemo-retriever/reranking/latest/getting-started.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/nim/nemo-retriever/reranking/latest/use-the-api-openai.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/nim/nemo-retriever/reranking/latest/using-reranking.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.nvidia.com/rag/latest/multimodal-retriever.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.rs/chromadb/0.5.0/src/chromadb/v1/collection.rs.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.rs/chromadb/1.0.2/src/chromadb/lib.rs.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.rs/chromadb/1.0.2/src/chromadb/v2/api.rs.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.rs/crate/chromadb/1.0.0/source/src/lib.rs"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/0.8.0-SNAPSHOT/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/0.8.x-SNAPSHOT/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/0.8.x-SNAPSHOT/api/org/springframework/ai/vectorsore/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/0.8.x/api/org/springframework/ai/vectorsore/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/0.8.x/api/org/springframework/ai/vectorsore/class-use/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M3/api/index.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M3/api/org/springframework/ai/autoconfigure/vectorstore/chroma/ChromaVectorStoreAutoConfiguration.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M3/api/org/springframework/ai/chroma/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M3/api/org/springframework/ai/embedding/AbstractEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M3/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M3/api/org/springframework/ai/vectorstore/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M5/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M5/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M6/api/org/springframework/ai/chroma/vectorstore/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M7/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-M7/api/org/springframework/ai/chroma/vectorstore/class-use/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-RC1/api/org/springframework/ai/azure/openai/AzureOpenAiEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-RC1/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-RC1/api/org/springframework/ai/chroma/vectorstore/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-RC1/api/org/springframework/ai/chroma/vectorstore/class-use/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-RC1/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-SNAPSHOT/api/org/springframework/ai/chroma/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-SNAPSHOT/api/org/springframework/ai/embedding/AbstractEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-SNAPSHOT/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0-SNAPSHOT/api/org/springframework/ai/vectorsore/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.0/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.2-SNAPSHOT/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x-SNAPSHOT/api/org/springframework/ai/azure/openai/AzureOpenAiEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x-SNAPSHOT/api/org/springframework/ai/embedding/AbstractEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x-SNAPSHOT/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x-SNAPSHOT/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x-SNAPSHOT/api/org/springframework/ai/openai/OpenAiEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x-SNAPSHOT/api/org/springframework/ai/vectorstore/chroma/autoconfigure/ChromaVectorStoreAutoConfiguration.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.0.x/api/org/springframework/ai/vectorstore/chroma/autoconfigure/ChromaApiProperties.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.0-M2/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.0-M4/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.0-RC1/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.3-SNAPSHOT/api/org/springframework/ai/chroma/vectorstore/ChromaApi.Builder.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.3/api/org/springframework/ai/azure/openai/AzureOpenAiEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.3/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.3/api/org/springframework/ai/openaisdk/OpenAiSdkEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.x-SNAPSHOT/api/org/springframework/ai/chroma/vectorstore/ChromaApi.Builder.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/1.1.x-SNAPSHOT/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.0-M2/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.0-M2/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.0-M3/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.0-M4/api/org/springframework/ai/chroma/vectorstore/class-use/ChromaApi.Builder.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.0-M4/api/org/springframework/ai/chroma/vectorstore/class-use/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.2/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.0.2/api/org/springframework/ai/vectorstore/chroma/autoconfigure/ChromaVectorStoreAutoConfiguration.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.1.0-RC2/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.1.x/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.1.x/api/org/springframework/ai/chroma/vectorstore/class-use/ChromaApi.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.1.x/api/org/springframework/ai/chroma/vectorstore/class-use/ChromaVectorStore.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.1.x/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/2.1.x/api/org/springframework/ai/vectorstore/chroma/autoconfigure/ChromaApiProperties.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/current-SNAPSHOT/api/org/springframework/ai/embedding/AbstractEmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/current-SNAPSHOT/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/current-SNAPSHOT/api/org/springframework/ai/embedding/EmbeddingModel.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/current/api/org/springframework/ai/chroma/vectorstore/ChromaApi.html?from=tokendh.com"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/docs/current/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/1.0-SNAPSHOT/api/docker-compose.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/1.0/api/embeddings/openai-embeddings.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/integrations/models/openai/embeddings.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/integrations/vector-stores/chroma.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/models/embeddings.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/upgrading/spring-ai-2-0.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-ai/reference/api/vectordbs/chroma.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-framework/docs/6.0.0-RC3/javadoc-api/org/springframework/web/client/package-summary.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-framework/docs/6.0.0-RC4/javadoc-api/org/springframework/web/client/package-summary.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-framework/docs/6.0.0/javadoc-api/org/springframework/web/client/package-summary.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-framework/docs/6.0.19/javadoc-api/org/springframework/web/client/package-summary.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-framework/docs/6.0.22-SNAPSHOT/javadoc-api/org/springframework/web/client/package-summary.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.io/spring-framework/docs/7.0.0-M2/javadoc-api/org/springframework/web/client/RestClient.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.spring.vmware.com/spring-framework/docs/6.0.24/javadoc-api/org/springframework/web/client/package-summary.html"
+        },
+        {
+          "type": "url",
+          "value": "https://docs.usdf.fi/models?provider=nvidia"
+        },
+        {
+          "type": "url",
+          "value": "https://errorism.dev/issues/nmslib-hnswlib-pip-install-hnswlib-fail-on-python-39"
+        },
+        {
+          "type": "url",
+          "value": "https://fan14.66youtube.com/Alvin9999/https/github.com/NVIDIA-NeMo/Nemotron/tree/main/usage-cookbook/Nemotron-3-Ultra/OpenScaffoldingResources"
+        },
+        {
+          "type": "url",
+          "value": "https://flex.ai/models/nemotron"
+        },
+        {
+          "type": "url",
+          "value": "https://forum.inductiveautomation.com/t/error-with-httpclient/110295/3"
+        },
+        {
+          "type": "url",
+          "value": "https://forums.developer.nvidia.com/t/nemotron-3-ultra-output-corruption-multilingual-token-soup/384472"
+        },
+        {
+          "type": "url",
+          "value": "https://forums.developer.nvidia.com/t/post-v1-chat-completions-returns-500-404-for-all-tested-models-while-get-v1-models-returns-200/383194"
+        },
+        {
+          "type": "url",
+          "value": "https://gist.github.com/ashmalvayani/ab3f4a8469fe3a2e9904c3a2674ea947/revisions"
+        },
+        {
+          "type": "url",
+          "value": "https://gist.github.com/ashmalvayani/ab3f4a8469fe3a2e9904c3a2674ea947?permalink_comment_id=5474431"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/EnnyToluwase/python-essential-training-4314028/raw/refs/heads/main/installation_troubleshooting.pdf"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/NExTplusplus/TAT-DQA"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/cobusgreyling/nemotron-3-embed/blob/HEAD/BLOG.md"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/crewAIInc/crewAI/issues/2694"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/eordano/recipes/blob/HEAD/modules/openwebui-litellm-multideploy/README.md"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/jbencina/adsb-map/blob/HEAD/CHANGELOG.md"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/jihedbfr-art/ai-skills/blob/HEAD/skills/07-vector-databases-and-embeddings/chromadb-persistent-collections/SKILL.md"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/lokesh-kashyap3440/spring-ai-agent/blob/HEAD/AGENTS.md"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/lubobali/lubo_ai_publisher/commit/65f16af8bbe9fc9f2df34d65a90807f7bd857b7f"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/psunlpgroup/MultiHiertt"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/spring-projects/spring-ai/issues/1240"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/spring-projects/spring-ai/issues/1567"
+        },
+        {
+          "type": "url",
+          "value": "https://github.com/spring-projects/spring-ai/issues/2019"
+        },
+        {
+          "type": "url",
+          "value": "https://github.heygears.com/amikos-tech/chromadb-java-client"
+        },
+        {
+          "type": "url",
+          "value": "https://guday.space/en/blog/how-to-get-free-nvidia-api-key-on-build-nvidia-com"
+        },
+        {
+          "type": "url",
+          "value": "https://guday.space/en/blog/huong-dan-goi-api-nemotron-3-5-mien-phi"
+        },
+        {
+          "type": "url",
+          "value": "https://halvic.ch/en/blog/swap-llms-without-code-changes"
+        },
+        {
+          "type": "url",
+          "value": "https://hf-mirror.492719920.workers.dev/netprojects/Nemotron-3.5-Rerank-8B-GGUF"
+        },
+        {
+          "type": "url",
+          "value": "https://horizonlux.com/tools/ai-models/free/nvidia-nim-nvidia-nemotron-3-5-embed-8b"
+        },
+        {
+          "type": "url",
+          "value": "https://horizonlux.com/tools/ai-models/free/openrouter-nvidia-nemotron-3-5-rerank-8b-free"
+        },
+        {
+          "type": "url",
+          "value": "https://howtodoinjava.com/spring-ai/spring-ai-vector-stores-compared/"
+        },
+        {
+          "type": "url",
+          "value": "https://howtodoinjava.com/spring-ai/vector-store-example/"
+        },
+        {
+          "type": "url",
+          "value": "https://howtos.video/how-to/install-python-and-pycharm-on-windows"
+        },
+        {
+          "type": "url",
+          "value": "https://howtos.video/how-to/install-python-on-windows-and-verify-it-works"
+        },
+        {
+          "type": "url",
+          "value": "https://howtos.video/how-to/install-python-on-windows-using-the-classic-installer"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/ElytronSystems/Nemotron-3.5-Rerank-pulsar-k4"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/W4D/Nemotron-3.5-Embed-8B-GGUF"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/W4D/Nemotron-3.5-Embed-8B-GGUF/blob/main/README.md"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/blog/QuentinJG/introducing-vidore-v3"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/HuggingFaceM4/Docmatix"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/MMInstruction/ArxivQA"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/Tevatron/docmatix-ir"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/Tevatron/wiki-ss-nq"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/llamaindex/vdr-multilingual-train"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/nvidia/miracl-vision"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/vidore/colpali_train_set"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/datasets/xlangai/BRIGHT"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/maternion/Nemotron-3.5-Embed-8B-GGUF"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/netprojects/Nemotron-3.5-Rerank-8B-GGUF/blob/main/README.md"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16#dataset-overview"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16"
+        },
+        {
+          "type": "url",
+          "value": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16"
+        },
+        {
+          "type": "url",
+          "value": "https://inference.readthedocs.io/en/latest/_sources/models/model_abilities/rerank.rst.txt"
+        },
+        {
+          "type": "url",
+          "value": "https://inference.readthedocs.io/en/latest/models/model_abilities/rerank.html"
+        },
+        {
+          "type": "url",
+          "value": "https://inference.readthedocs.io/zh-cn/latest/_sources/models/model_abilities/rerank.rst.txt"
+        },
+        {
+          "type": "url",
+          "value": "https://javaaidev.com/docs/rag/spring-ai/embedding-model"
+        },
+        {
+          "type": "url",
+          "value": "https://kestra.io/blueprints/chroma-vector-store-dangling-document-and-quarantine-eviction-guard"
+        },
+        {
+          "type": "url",
+          "value": "https://kestra.io/plugins/plugin-chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://leanpub.com/javaaiframeworks/sample.pdf"
+        },
+        {
+          "type": "url",
+          "value": "https://learn.microsoft.com/en-us/answers/questions/4170519/failed-to-build-hnswlib-in-python"
+        },
+        {
+          "type": "url",
+          "value": "https://learn.microsoft.com/en-us/semantic-kernel/concepts/vector-store-connectors/out-of-the-box-connectors/chroma-connector"
+        },
+        {
+          "type": "url",
+          "value": "https://livecontext.ai/integrations/chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://markpollack.github.io/spring-ai-0.7.1/api/vectordbs/chroma.html"
+        },
+        {
+          "type": "url",
+          "value": "https://mastra.ai/integrations/vectors/chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://medium.com/@mohammeddaanaa/building-a-local-ai-lab-on-a-budget-an-11th-gen-core-i5-a-thunderbolt-egpu-and-a-2016-workstation-c9f1cc1035dc"
+        },
+        {
+          "type": "url",
+          "value": "https://memstechtips.com/how-to-download-install-python-windows/"
+        },
+        {
+          "type": "url",
+          "value": "https://mihirangathennakoon5657.medium.com/fix-microsoft-visual-c-14-0-required-error-when-running-crewai-on-windows-9a3e11f1c7d0"
+        },
+        {
+          "type": "url",
+          "value": "https://mirror.sjtu.edu.cn/qt/development_releases/prebuilt/python/"
+        },
+        {
+          "type": "url",
+          "value": "https://mirrors.ustc.edu.cn/python/3.11.9/"
+        },
+        {
+          "type": "url",
+          "value": "https://mixpeek.com/model/nvidia/Nemotron-3.5-Embed-8B-BF16"
+        },
+        {
+          "type": "url",
+          "value": "https://neuor.ai/docs/user-guide/skills/optional/mlops/mlops-chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://npm.io/package/chroma-db-workbench/v/0.1.3"
+        },
+        {
+          "type": "url",
+          "value": "https://ollama.com/maternion/nemotron-3.5-embed"
+        },
+        {
+          "type": "url",
+          "value": "https://pcnmobile.com/download-python-3-11-for-windows-install-guide-and-version-caveat/"
+        },
+        {
+          "type": "url",
+          "value": "https://pkg.go.dev/github.com/chroma-core/chroma/go/pkg/common"
+        },
+        {
+          "type": "url",
+          "value": "https://pvq.app/questions/45843714/meaning-of-the-server-returned-an-invalid-or-unrecognized-response-in-httpclient"
+        },
+        {
+          "type": "url",
+          "value": "https://pypi.org/project/clear-your-tools/0.1.10/"
+        },
+        {
+          "type": "url",
+          "value": "https://pypi.org/project/clear-your-tools/0.5.5/"
+        },
+        {
+          "type": "url",
+          "value": "https://pypi.org/project/mcp-panther/2.3.0/"
+        },
+        {
+          "type": "url",
+          "value": "https://pypi.org/project/mcp-panther/2.5.0/"
+        },
+        {
+          "type": "url",
+          "value": "https://qdrant.tech/documentation/embeddings/nvidia/"
+        },
+        {
+          "type": "url",
+          "value": "https://reference.langchain.com/python/langchain-chroma/vectorstores/Chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://retoor.molodetz.nl/retoor/devplacepy/src/commit/82f961c660d5afa9bc05d0ac79c6ac193836cede/AGENTS.md"
+        },
+        {
+          "type": "url",
+          "value": "https://satyacodes.medium.com/spring-ai-the-complete-guide-4224dc192acd"
+        },
+        {
+          "type": "url",
+          "value": "https://sebastianraschka.com/llm-architecture-gallery/models/nemotron-3-ultra-550b-a55b/"
+        },
+        {
+          "type": "url",
+          "value": "https://segmentfault.com/a/1190000046409628"
+        },
+        {
+          "type": "url",
+          "value": "https://sekin.in/download-python-3-11-for-windows-what-you-can-install-and-how/"
+        },
+        {
+          "type": "url",
+          "value": "https://skillmd.ai/skills/chroma-3/"
+        },
+        {
+          "type": "url",
+          "value": "https://skillsmp.com/creators/vectle/skills/skills-chromadb-install-fails-on-windows-micr-f569638a5b53df03"
+        },
+        {
+          "type": "url",
+          "value": "https://sm-stackoverflow.azurefd.net/questions/79531814/do-anyone-get-this-error-while-installing-chromadb"
+        },
+        {
+          "type": "url",
+          "value": "https://socket.dev/huggingface/package/netprojects/nemotron-3.5-rerank-8b-gguf/overview/24d6f35c29650a6e068b2998e986d52ee4d02692?type=model"
+        },
+        {
+          "type": "url",
+          "value": "https://soundscode.com/spring-boot/sb-restclient"
+        },
+        {
+          "type": "url",
+          "value": "https://spring.io/projects/spring-ai/"
+        },
+        {
+          "type": "url",
+          "value": "https://spring.pleiades.io/spring-ai/docs/1.0.x/api/org/springframework/ai/embedding/Embedding.html"
+        },
+        {
+          "type": "url",
+          "value": "https://springaicommunity.mintlify.app/blog/getting-started/update-to-snapshots"
+        },
+        {
+          "type": "url",
+          "value": "https://staging.pub.dev/documentation/chromadb/1.4.2/chromadb/ChromaConfig/ChromaConfig.html"
+        },
+        {
+          "type": "url",
+          "value": "https://staging.pub.dev/documentation/chromadb/2.0.0/chromadb/ChromaClient/getCollectionById.html"
+        },
+        {
+          "type": "url",
+          "value": "https://staging.pub.dev/documentation/chromadb/2.0.0/chromadb/Collection/id.html"
+        },
+        {
+          "type": "url",
+          "value": "https://takeshell.com/en/2026/01/05/062_spring-ai-deep-analysis-en/"
+        },
+        {
+          "type": "url",
+          "value": "https://tessl.io/registry/tessl/maven-org-springframework-ai--spring-ai-model/1.1.1/files/docs/reference/core-abstractions.md"
+        },
+        {
+          "type": "url",
+          "value": "https://tessl.io/registry/tessl/maven-org-springframework-ai--spring-ai-ollama/1.1.1/files/docs/reference/chat-model.md"
+        },
+        {
+          "type": "url",
+          "value": "https://tessl.io/registry/tessl/maven-org-springframework-ai--spring-ai-ollama/1.1.1/files/docs/reference/embedding-model.md"
+        },
+        {
+          "type": "url",
+          "value": "https://tessl.io/registry/tessl/maven-org-springframework-ai--spring-ai-spring-boot-autoconfigure/1.1.0/files/docs/reference/vector-store-api.md"
+        },
+        {
+          "type": "url",
+          "value": "https://tessl.io/registry/tessl/maven-org-springframework-ai--spring-ai-vector-store/1.1.0/files/docs/reference/configuration-api.md"
+        },
+        {
+          "type": "url",
+          "value": "https://tessl.io/registry/tessl/pypi-chromadb/1.0.0/files/docs/configuration.md"
+        },
+        {
+          "type": "url",
+          "value": "https://theaidatabase.com/m/nvidia-nemotron-3-5-rerank.html"
+        },
+        {
+          "type": "url",
+          "value": "https://turing.viglet.org/docs/embedding-stores/"
+        },
+        {
+          "type": "url",
+          "value": "https://weaveos.com/models/nvidia--nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "type": "url",
+          "value": "https://www.anchorterminal.com/tools/nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "type": "url",
+          "value": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "type": "url",
+          "value": "https://www.baeldung.com/spring-ai-embeddings-model-api"
+        },
+        {
+          "type": "url",
+          "value": "https://www.baeldungtest.com/spring-ai-chromadb-vector-store"
+        },
+        {
+          "type": "url",
+          "value": "https://www.bestdivision.com/how-do-you-integrate-spring-boot-with-rest-apis"
+        },
+        {
+          "type": "url",
+          "value": "https://www.buildingai.in/blog/spring-ai-enterprise-guide"
+        },
+        {
+          "type": "url",
+          "value": "https://www.cisco.com/c/en/us/support/docs/security/umbrella/225235-troubleshoot-failed-to-create.pdf"
+        },
+        {
+          "type": "url",
+          "value": "https://www.developersdigest.tech/models/embeddings/nemotron-3-5-embed-8b"
+        },
+        {
+          "type": "url",
+          "value": "https://www.docvqa.org/datasets/infographicvqa"
+        },
+        {
+          "type": "url",
+          "value": "https://www.dreaming.press/posts/best-vector-database-for-windows-local-rag.html"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-cfe275f051c2d91689987297317a2fd45d12a38c84506e10/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.honeyhive.ai/learn/nvidia-nemotron"
+        },
+        {
+          "type": "url",
+          "value": "https://www.javathinking.com/blog/implementing-an-ai-assistant-with-spring-ai/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.javathinking.com/blog/spring-ai-with-chromadb-vector-store/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.molecule.dev/packages/api-ai-vector-store-chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://www.nvidia.com/en-us/about-nvidia/privacy-center/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.nvidia.com/en-us/data-center/dgx-cloud/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.nvidia.com/en-us/launchpad/ai/nim-for-retrieval-augmented-generation/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.nvidia.com/en-us/support/submit-security-vulnerability/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.ozercemkelahmet.com/articles/nemotron-4-preview-nemotron-3-5-lineup"
+        },
+        {
+          "type": "url",
+          "value": "https://www.skillsdirectory.com/skills/fourteen1416-chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://www.stevetan.com/resources/three-open-models-three-jobs"
+        },
+        {
+          "type": "url",
+          "value": "https://www.syncdev.com/models/nvidia-nemotron-3-5-embed-8b"
+        },
+        {
+          "type": "url",
+          "value": "https://www.techbloat.com/how-to-install-python-3-11-on-windows-2.html"
+        },
+        {
+          "type": "url",
+          "value": "https://www.techbytebybyte.com/tutorials/spring-ai---md-files/04-chatmodel-providers/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.w3tutorials.net/blog/how-to-configure-spring-s-resttemplate-to-make-http2-requests/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.webneststudio.co.in/learn/lessons/lesson_spring_boot_restclient"
+        },
+        {
+          "type": "url",
+          "value": "https://www.weiyuai.cn/docs/blog/bytedesk-4x-upgrade-notes/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.withone.ai/knowledge/chroma"
+        },
+        {
+          "type": "url",
+          "value": "https://zenodo.org/records/5088102"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_slides",
+        "container.create_web_artifact_agent_stateful",
+        "container.image_gen",
+        "container.match",
+        "container.python_execution",
+        "container.slide_style_direction",
+        "container.str_replace",
+        "container.view",
+        "media.generate_image",
+        "skills.load_skill"
+      ]
+    }
+  }
+]
