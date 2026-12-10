@@ -33,7 +33,7 @@ One Chroma DB, only collection name changes per day: `day-1`, `day-2`, `day-3`, 
 Project folder in these examples:
 
 ```
-D:\Projects\Visual-Studio-Workspace\rag_java_spring_ai_cloud_embedding
+D:\rag_java_spring_ai_cloud_embedding
 ```
 
 ## Why Chroma 1.x, not 0.5.23
@@ -55,8 +55,8 @@ Do not use the old venv `D:\chroma0523` (0.5.23) for this Java service. Keep it 
 Use the **main venv**, not `chroma0523`.
 
 ```powershell
-D:\rag_project\venv\Scripts\Activate.ps1
-chroma run --host 127.0.0.1 --port 8000 --path "D:\Projects\Visual-Studio-Workspace\rag_java_spring_ai_cloud_embedding\chroma_db_1x"
+D:\venv\Scripts\Activate.ps1
+chroma run --host 127.0.0.1 --port 8000 --path "D:\rag_java_spring_ai_cloud_embedding\chroma_db_1x"
 ```
 
 Wait for:
@@ -90,7 +90,7 @@ netstat -ano | findstr :8000
 Chroma 1.x + Spring AI needs real UUIDs. Pre-creating avoids the UUID bug.
 
 ```powershell
-D:\rag_project\venv\Scripts\Activate.ps1
+D:\venv\Scripts\Activate.ps1
 python -c "import chromadb; c=chromadb.HttpClient(host='127.0.0.1', port=8000); [print(c.get_or_create_collection(n).id, n) for n in ['day-1','day-2','day-3','day-4','day-5']]"
 ```
 
@@ -99,7 +99,7 @@ Pass: prints 5 UUIDs, one per collection.
 To delete a partial collection and start clean (e.g. after a 422 crash on day-5):
 
 ```powershell
-D:\rag_project\venv\Scripts\Activate.ps1
+D:\venv\Scripts\Activate.ps1
 python -c "import chromadb; c=chromadb.HttpClient(host='127.0.0.1', port=8000); c.delete_collection('day-5'); print(c.get_or_create_collection('day-5').id, 'day-5 recreated empty')"
 ```
 
@@ -108,7 +108,7 @@ Do NOT delete the `chroma_db_1x` folder while Chroma is running — it is locked
 ## 3. Start Spring (Window 3)
 
 ```powershell
-cd D:\Projects\Visual-Studio-Workspace\rag_java_spring_ai_cloud_embedding
+cd D:\rag_java_spring_ai_cloud_embedding
 mvn spring-boot:run
 ```
 
