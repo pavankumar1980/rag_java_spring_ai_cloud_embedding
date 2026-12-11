@@ -3,6 +3,7 @@ package com.rag.controller;
 import com.rag.dto.AskRequest;
 import com.rag.dto.AskResponse;
 import com.rag.service.*;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,15 +19,25 @@ public class RagController {
     private final Day4Service day4Service;
     private final Day5Service day5Service;
     private final Day6Service day6Service;
+    private final Day7EvalService day7EvalService;
     private final EvalService evalService;
 
-    public RagController(Day1Service day1Service, Day2Service day2Service, Day3Service day3Service, Day4Service day4Service, Day5Service day5Service, Day6Service day6Service, EvalService evalService) {
+    public RagController(
+            @Qualifier("day1Service") Day1Service day1Service,
+            @Qualifier("day2Service") Day2Service day2Service,
+            @Qualifier("day3Service") Day3Service day3Service,
+            @Qualifier("day4Service") Day4Service day4Service,
+            @Qualifier("day5Service") Day5Service day5Service,
+            @Qualifier("day6Service") Day6Service day6Service,
+            Day7EvalService day7EvalService,
+            EvalService evalService) {
         this.day1Service = day1Service;
         this.day2Service = day2Service;
         this.day3Service = day3Service;
         this.day4Service = day4Service;
         this.day5Service = day5Service;
         this.day6Service = day6Service;
+        this.day7EvalService = day7EvalService;
         this.evalService = evalService;
     }
 
@@ -103,8 +114,13 @@ public class RagController {
         return evalService.runEval();
     }
 
+    @GetMapping("/day7/eval")
+    public Map<String, Object> day7Eval() {
+        return day7EvalService.runEvalAll();
+    }
+
     @GetMapping("/health")
     public Map<String, String> health() {
-        return Map.of("status", "UP", "service", "rag-java-spring-ai day1-day6");
+        return Map.of("status", "UP", "service", "rag-java-spring-ai day1-day7");
     }
 }

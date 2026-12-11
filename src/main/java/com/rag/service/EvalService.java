@@ -1,6 +1,7 @@
 package com.rag.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -16,7 +17,7 @@ public class EvalService {
     private final Day4Service day4Service;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public EvalService(Day4Service day4Service) {
+    public EvalService(@Qualifier("day4Service") Day4Service day4Service) {
         this.day4Service = day4Service;
     }
 

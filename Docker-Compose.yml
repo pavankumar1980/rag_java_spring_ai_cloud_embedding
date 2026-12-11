@@ -1,0 +1,34 @@
+services:
+  chroma:
+    image: ghcr.io/chroma-core/chroma:1.0.0
+    container_name: rag-chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    restart: unless-stopped
+
+  rag-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - chroma
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:?Set NVIDIA_API_KEY in the environment}
+      SPRING_AI_VECTORSTORE_CHROMA_CLIENT_HOST: chroma
+      SPRING_AI_VECTORSTORE_CHROMA_CLIENT_PORT: "8000"
+    volumes:
+      - "${RAG_DOCS_PATH:-./docs}:/docs:ro"
+      - ./data:/data
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

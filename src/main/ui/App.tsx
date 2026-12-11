@@ -11,15 +11,18 @@ import {
   Gauge,
   History,
   Layers,
+  Play,
   RefreshCw,
+  Rocket,
   ShieldCheck,
   Sparkles,
+  Terminal,
   Trash2,
   X,
   Zap,
 } from "lucide-react";
 
-type DayId = 1 | 2 | 3 | 4 | 5 | 6;
+type DayId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 type Message = {
   id: string;
@@ -94,6 +97,14 @@ const DAYS: DayConfig[] = [
     icon: <ShieldCheck size={18} />,
     detail: "Guardrails, semantic cache, observability and fallback for production.",
   },
+  {
+    id: 7,
+    title: "Day 7",
+    short: "Deployment + Final Eval",
+    description: "Docker Compose + Prod Config + Final Eval for Day 1-6. One command runs whole stack.",
+    icon: <Rocket size={18} />,
+    detail: "Docker Compose runs the whole stack, with a final eval across Day 1–6.",
+  },
 ];
 
 const DAY5_EXAMPLES = [
@@ -129,6 +140,174 @@ type Day6Metrics = {
   total_tokens_est?: number;
   cache_size?: number;
 };
+
+type Day7SummaryRow = {
+  day: string;
+  passed: number;
+  total: number;
+  avgLatency: number | null;
+};
+
+type Day7DetailRow = {
+  day: string;
+  question: string;
+  passed: boolean;
+  latency: number | null;
+};
+
+type Day7Metrics = {
+  cache_hits?: number;
+  cache_hit_rate?: number;
+  guardrail_blocks?: number;
+};
+
+type Day7Eval = {
+  summary: Day7SummaryRow[];
+  details: Day7DetailRow[];
+  day6Metrics: Day7Metrics | null;
+};
+
+function toNumber(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value.trim());
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
+function latencyFrom(obj: Record<string, unknown>): number | null {
+  const secKeys = ["avg_latency_sec", "avgLatencySec", "latency_sec", "latencySec", "avg_latency_s", "latency_s"];
+  for (const key of secKeys) {
+    const v = toNumber(obj[key]);
+    if (v !== null) return v;
+  }
+  const msKeys = ["avg_latency_ms", "avgLatencyMs", "latency_ms", "latencyMs"];
+  for (const key of msKeys) {
+    const v = toNumber(obj[key]);
+    if (v !== null) return v / 1000;
+  }
+  const genericKeys = ["avg_latency", "avgLatency", "latency", "time_sec", "duration_sec"];
+  for (const key of genericKeys) {
+    const v = toNumber(obj[key]);
+    if (v !== null) return v;
+  }
+  return null;
+}
+
+function passedFrom(obj: Record<string, unknown>): boolean {
+  if (typeof obj.passed === "boolean") return obj.passed;
+  if (typeof obj.pass === "boolean") return obj.pass;
+  if (typeof obj.is_pass === "boolean") return obj.is_pass;
+  if (typeof obj.success === "boolean") return obj.success;
+  const status = String(obj.status ?? obj.result ?? obj.outcome ?? "").toLowerCase();
+  if (status.includes("fail")) return false;
+  if (status.includes("pass")) return true;
+  const numeric = toNumber(obj.passed ?? obj.pass);
+  if (numeric !== null) return numeric > 0;
+  return false;
+}
+
+function normalizeDay7Detail(item: unknown, index: number): Day7DetailRow {
+  if (typeof item === "string") {
+    return { day: "—", question: item, passed: false, latency: null };
+  }
+  if (item && typeof item === "object") {
+    const obj = item as Record<string, unknown>;
+    const day = String(obj.day ?? obj.day_id ?? obj.dayId ?? obj.name ?? obj.label ?? "—");
+    const question = String(obj.question ?? obj.q ?? obj.prompt ?? obj.query ?? obj.text ?? obj.title ?? `Question ${index + 1}`);
+    return { day, question, passed: passedFrom(obj), latency: latencyFrom(obj) };
+  }
+  return { day: "—", question: `Question ${index + 1}`, passed: false, latency: null };
+}
+
+function normalizeDay7Summary(item: unknown, index: number): Day7SummaryRow {
+  if (item && typeof item === "object") {
+    const obj = item as Record<string, unknown>;
+    const day = String(obj.day ?? obj.day_id ?? obj.dayId ?? obj.name ?? obj.label ?? `Day ${index + 1}`);
+    let passed: number | null = toNumber(obj.pass ?? obj.passed ?? obj.pass_count ?? obj.passed_count ?? obj.correct ?? obj.passedCount);
+    let total: number | null = toNumber(obj.total ?? obj.total_count ?? obj.count ?? obj.questions ?? obj.total_questions ?? obj.totalCount);
+    const score = typeof obj.score === "string" ? obj.score : typeof obj.score_text === "string" ? obj.score_text : "";
+    if (score.includes("/")) {
+      const [p, t] = score.split("/");
+      const pv = toNumber(p);
+      const tv = toNumber(t);
+      if (pv !== null) passed = pv;
+      if (tv !== null) total = tv;
+    }
+    if (passed === null) passed = 0;
+    if (total === null) total = passed;
+    return { day, passed, total, avgLatency: latencyFrom(obj) };
+  }
+  return { day: `Day ${index + 1}`, passed: 0, total: 0, avgLatency: null };
+}
+
+function deriveSummary(details: Day7DetailRow[]): Day7SummaryRow[] {
+  const byDay = new Map<string, { passed: number; total: number; latencySum: number; latencyCount: number }>();
+  for (const d of details) {
+    const entry = byDay.get(d.day) ?? { passed: 0, total: 0, latencySum: 0, latencyCount: 0 };
+    entry.total += 1;
+    if (d.passed) entry.passed += 1;
+    if (d.latency !== null) {
+      entry.latencySum += d.latency;
+      entry.latencyCount += 1;
+    }
+    byDay.set(d.day, entry);
+  }
+  return Array.from(byDay.entries()).map(([day, v]) => ({
+    day,
+    passed: v.passed,
+    total: v.total,
+    avgLatency: v.latencyCount > 0 ? v.latencySum / v.latencyCount : null,
+  }));
+}
+
+function normalizeDay7(data: unknown): Day7Eval {
+  if (Array.isArray(data)) {
+    const details = data.map((item, i) => normalizeDay7Detail(item, i));
+    return { summary: deriveSummary(details), details, day6Metrics: null };
+  }
+  if (data && typeof data === "object") {
+    const obj = data as Record<string, unknown>;
+    const summaryRaw = (obj.summary ?? obj.summaries ?? obj.days ?? obj.day_summary ?? obj.scores ?? obj.day_scores ?? obj.day_results) as unknown;
+    const detailsRaw = (obj.results ?? obj.details ?? obj.detailed_results ?? obj.detailed ?? obj.questions ?? obj.eval_results ?? obj.evaluations ?? obj.items) as unknown;
+    const metricsRaw = (obj.day6_metrics ?? obj.day6Metrics ?? obj.day_6_metrics ?? obj.day6 ?? (obj.metrics && typeof obj.metrics === "object" ? (obj.metrics as Record<string, unknown>).day6_metrics : undefined)) as unknown;
+
+    let details: Day7DetailRow[] = [];
+    if (Array.isArray(detailsRaw)) details = detailsRaw.map((item, i) => normalizeDay7Detail(item, i));
+
+    let summary: Day7SummaryRow[] = [];
+    if (Array.isArray(summaryRaw)) summary = summaryRaw.map((item, i) => normalizeDay7Summary(item, i));
+    if (summary.length === 0 && details.length > 0) summary = deriveSummary(details);
+
+    let day6Metrics: Day7Metrics | null = null;
+    if (metricsRaw && typeof metricsRaw === "object") {
+      const m = metricsRaw as Record<string, unknown>;
+      const cacheHits = toNumber(m.cache_hits ?? m.cacheHits);
+      const cacheHitRate = toNumber(m.cache_hit_rate ?? m.cacheHitRate ?? m.cache_hit_rate_pct);
+      const guardrailBlocks = toNumber(m.guardrail_blocks ?? m.guardrailBlocks);
+      if (cacheHits !== null || cacheHitRate !== null || guardrailBlocks !== null) {
+        day6Metrics = {
+          cache_hits: cacheHits ?? undefined,
+          cache_hit_rate: cacheHitRate ?? undefined,
+          guardrail_blocks: guardrailBlocks ?? undefined,
+        };
+      }
+    }
+    return { summary, details, day6Metrics };
+  }
+  return { summary: [], details: [], day6Metrics: null };
+}
+
+function formatLatency(value: number | null): string {
+  if (value === null) return "—";
+  return `${value.toFixed(3)} s`;
+}
+
+function formatRate(value: number | undefined): string {
+  if (typeof value !== "number") return "—";
+  return value <= 1 ? `${(value * 100).toFixed(1)}%` : `${value}%`;
+}
 
 function day6Badge(message: Message): { label: string; className: string } | null {
   const route = (message.route ?? "").toLowerCase();
@@ -166,6 +345,18 @@ function formatDay6Metrics(m: Day6Metrics): { label: string; value: string }[] {
 
 function welcomeFor(day: DayId): Message {
   const config = DAYS.find((d) => d.id === day)!;
+  if (day === 7) {
+    return {
+      id: `welcome-${day}`,
+      role: "assistant",
+      text: "Day 7 is ready — Deployment + Final Eval. Use the panel to start the stack with Docker Compose and run the final eval across Day 1–6.",
+      timestamp: Date.now(),
+      route: "needs_docs",
+      attempts: 0,
+      relevantCount: 0,
+      sources: [],
+    };
+  }
   return {
     id: `welcome-${day}`,
     role: "assistant",
@@ -179,7 +370,7 @@ function welcomeFor(day: DayId): Message {
 }
 
 function initialHistories(): Record<DayId, Message[]> {
-  return { 1: [welcomeFor(1)], 2: [welcomeFor(2)], 3: [welcomeFor(3)], 4: [welcomeFor(4)], 5: [welcomeFor(5)], 6: [welcomeFor(6)] };
+  return { 1: [welcomeFor(1)], 2: [welcomeFor(2)], 3: [welcomeFor(3)], 4: [welcomeFor(4)], 5: [welcomeFor(5)], 6: [welcomeFor(6)], 7: [welcomeFor(7)] };
 }
 
 function formatTime(ts: number) {
@@ -241,6 +432,13 @@ function routeStyle(route?: string) {
   return "bg-slate-100 text-slate-600 ring-slate-200";
 }
 
+const DOCKER_STEPS: { label: string; description: string; code: string }[] = [
+  { label: "Start the whole stack", description: "Build and start every service.", code: "docker compose up --build" },
+  { label: "Open the app", description: "Use the backend URL from the header.", code: "http://localhost:8080/" },
+  { label: "Check health", description: "The health endpoint should return UP.", code: "http://localhost:8080/health" },
+  { label: "Stop the stack", description: "Stop and remove the containers.", code: "docker compose down" },
+];
+
 export default function App() {
   const [baseUrl, setBaseUrl] = useState("http://localhost:8080");
   const [health, setHealth] = useState<"unknown" | "checking" | "up" | "down">("unknown");
@@ -250,6 +448,7 @@ export default function App() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [evalOpen, setEvalOpen] = useState(false);
   const [evalLoading, setEvalLoading] = useState(false);
   const [evalError, setEvalError] = useState("");
@@ -258,13 +457,16 @@ export default function App() {
   const [metricsLoading, setMetricsLoading] = useState(false);
   const [metricsError, setMetricsError] = useState("");
   const [metricsResult, setMetricsResult] = useState<Day6Metrics | null>(null);
+  const [day7Loading, setDay7Loading] = useState(false);
+  const [day7Error, setDay7Error] = useState("");
+  const [day7Result, setDay7Result] = useState<Day7Eval | null>(null);
   const [notice, setNotice] = useState("");
   const listRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const activeDay = useMemo(() => DAYS.find((d) => d.id === selectedDay)!, [selectedDay]);
   const messages = histories[selectedDay] ?? [];
-  const examples = selectedDay === 5 ? DAY5_EXAMPLES : selectedDay === 6 ? DAY6_EXAMPLES : OTHER_EXAMPLES;
+  const examples = selectedDay === 5 ? DAY5_EXAMPLES : selectedDay === 6 ? DAY6_EXAMPLES : selectedDay === 7 ? [] : OTHER_EXAMPLES;
   const cleanBase = baseUrl.trim().replace(/\/+$/, "");
   const canSend = input.trim().length > 0 && !loading;
 
@@ -346,6 +548,23 @@ export default function App() {
     document.body.removeChild(area);
   }
 
+  function copyCode(text: string) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+      setCopiedCode(text);
+      window.setTimeout(() => setCopiedCode((current) => (current === text ? null : current)), 1800);
+    } catch {
+      setCopiedCode(null);
+    }
+    document.body.removeChild(area);
+  }
+
   async function sendQuestion(raw?: string) {
     const question = (raw ?? input).trim();
     if (!question || loading) return;
@@ -419,6 +638,22 @@ export default function App() {
     }
   }
 
+  async function runDay7Eval() {
+    setDay7Loading(true);
+    setDay7Error("");
+    setDay7Result(null);
+    try {
+      const res = await fetch(`${cleanBase}/day7/eval`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setDay7Result(normalizeDay7(data));
+    } catch (e) {
+      setDay7Error(e instanceof Error ? e.message : "Final eval request failed");
+    } finally {
+      setDay7Loading(false);
+    }
+  }
+
   async function fetchMetrics() {
     setMetricsOpen(true);
     setMetricsLoading(true);
@@ -475,7 +710,7 @@ export default function App() {
             <h1 className="mt-0.5 truncate text-xl font-bold leading-tight text-slate-900 sm:text-2xl">
               {activeDay.title} · {activeDay.short}
             </h1>
-            <p className="mt-0.5 text-xs text-slate-500 sm:text-[13px]">Java Spring AI • Nemotron Embed + Chroma • Day 1–6</p>
+            <p className="mt-0.5 text-xs text-slate-500 sm:text-[13px]">Java Spring AI • Nemotron Embed + Chroma • Day 1–7</p>
           </div>
 
           <div className="flex flex-col gap-2 lg:items-end">
@@ -600,127 +835,253 @@ export default function App() {
             <p className="mt-2 text-xs leading-5 text-slate-500" style={{ overflowWrap: "anywhere" }}>{activeDay.description}</p>
           </div>
 
-          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto bg-[#f8fafc] px-3 py-5 thin-scroll sm:px-5 lg:px-8">
-            <div className="mx-auto flex max-w-[860px] flex-col gap-4">
-              {messages.map((message) => {
-                const isUser = message.role === "user";
-                if (isUser) {
-                  return (
-                    <div key={message.id} className="flex justify-end">
-                      <div className="max-w-[88%] rounded-2xl rounded-br-md bg-[var(--primary)] px-4 py-3 text-white shadow-sm sm:max-w-[75%]">
-                        <p className="whitespace-pre-wrap text-[15px] leading-6" style={{ overflowWrap: "anywhere" }}>{message.text}</p>
-                        <p className="mt-2 text-right text-[11px] text-teal-100">{formatTime(message.timestamp)}</p>
-                      </div>
+          {selectedDay === 7 ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[#f8fafc] px-3 py-5 thin-scroll sm:px-5 lg:px-8">
+              <div className="mx-auto flex max-w-[860px] flex-col gap-5">
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Rocket size={20} className="text-[var(--primary)]" /> Deployment + Final Eval</h2>
+                  <p className="mt-2 text-[15px] leading-7 text-slate-700" style={{ overflowWrap: "anywhere" }}>
+                    Day 7 is <strong>docker compose up</strong> — no new ask logic. One command runs the whole stack for Day 1–6, with the production config. Start the stack, check health, then run the final eval below to check Day 1–6 together.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={runDay7Eval}
+                    disabled={day7Loading}
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-4 text-base font-bold text-white shadow-sm hover:bg-[var(--primary-strong)] disabled:opacity-60 sm:w-auto sm:min-w-[320px]"
+                  >
+                    <Play size={19} /> {day7Loading ? "Running final eval…" : "Run Final Eval (Day 1-6)"}
+                  </button>
+                  <p className="mt-2 text-xs text-slate-500">Calls GET {cleanBase}/day7/eval</p>
+                  {day7Error && (
+                    <div className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm leading-6 text-red-800" role="alert">
+                      Final eval failed: {day7Error}. Check that the backend is running and the backend URL is correct.
                     </div>
-                  );
-                }
-                return (
-                  <div key={message.id} className="flex justify-start">
-                    <div className={`max-w-[94%] rounded-2xl rounded-bl-md border px-4 py-3 shadow-sm sm:max-w-[88%] ${message.isError ? "border-red-200 bg-red-50" : "border-slate-200 bg-white"}`}>
-                      <p className="mb-2 flex items-center gap-2 text-xs font-bold text-slate-500">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--primary-soft)] text-[var(--primary-strong)]">AI</span>
-                        {activeDay.title} Assistant
-                        <span className="font-normal text-slate-400">{formatTime(message.timestamp)}</span>
-                      </p>
-                      <div className="whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
-                        {renderAnswer(message.text)}
-                      </div>
+                  )}
+                  {day7Loading && <p className="mt-4 text-sm text-slate-600">Running final eval…</p>}
+                </section>
 
-                      {!message.isError && (
-                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs">
-                          <span className={`rounded-full px-2.5 py-1 font-bold ring-1 ${routeStyle(message.route)}`}>{message.route ?? "needs_docs"}</span>
-                          {selectedDay === 6 && day6Badge(message) && (
-                            <span className={`rounded-full px-2.5 py-1 font-bold ring-1 ${day6Badge(message)?.className}`}>{day6Badge(message)?.label}</span>
-                          )}
-                          <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">Attempts: {message.attempts ?? 1}</span>
-                          <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">Relevant: {message.relevantCount ?? 0}</span>
-                          <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">Sources: {(message.sources ?? []).length}</span>
+                {day7Result && (
+                  <>
+                    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Final eval summary">
+                      <h2 className="text-base font-bold text-slate-900">Summary</h2>
+                      {day7Result.summary.length === 0 ? (
+                        <p className="mt-3 text-sm text-slate-600">No summary returned.</p>
+                      ) : (
+                        <div className="mt-3 overflow-x-auto">
+                          <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+                            <thead>
+                              <tr className="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th className="px-2 py-2">Day</th>
+                                <th className="px-2 py-2">Score (pass/total)</th>
+                                <th className="px-2 py-2">Avg Latency</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {day7Result.summary.map((row) => (
+                                <tr key={row.day} className="border-b border-slate-100 last:border-0">
+                                  <td className="px-2 py-2.5 font-semibold text-slate-900" style={{ overflowWrap: "anywhere" }}>{row.day}</td>
+                                  <td className="px-2 py-2.5 text-slate-700">{row.passed}/{row.total}</td>
+                                  <td className="px-2 py-2.5 text-slate-700">{formatLatency(row.avgLatency)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </section>
+
+                    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Detailed final eval results">
+                      <h2 className="text-base font-bold text-slate-900">Detailed results</h2>
+                      {day7Result.details.length === 0 ? (
+                        <p className="mt-3 text-sm text-slate-600">No detailed results returned.</p>
+                      ) : (
+                        <ul className="mt-3 space-y-2">
+                          {day7Result.details.map((detail, idx) => (
+                            <li key={`${detail.day}-${idx}`} className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm">
+                              <span className="font-bold text-slate-900">{detail.day}</span>
+                              <span className="min-w-0 flex-1 text-slate-700" style={{ overflowWrap: "anywhere" }}>{detail.question}</span>
+                              <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ring-1 ${detail.passed ? "bg-emerald-50 text-emerald-700 ring-emerald-200" : "bg-red-50 text-red-700 ring-red-200"}`}>
+                                {detail.passed ? "PASS" : "FAIL"}
+                              </span>
+                              <span className="shrink-0 text-xs font-medium text-slate-500">{formatLatency(detail.latency)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+
+                    {day7Result.day6Metrics && (
+                      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Day 6 metrics from final eval">
+                        <h2 className="text-base font-bold text-slate-900">Day 6 metrics</h2>
+                        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cache Hits</p>
+                            <p className="mt-1 text-xl font-bold text-slate-900">{day7Result.day6Metrics.cache_hits ?? "—"}</p>
+                          </div>
+                          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cache Hit Rate</p>
+                            <p className="mt-1 text-xl font-bold text-slate-900">{formatRate(day7Result.day6Metrics.cache_hit_rate)}</p>
+                          </div>
+                          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Guardrail Blocks</p>
+                            <p className="mt-1 text-xl font-bold text-slate-900">{day7Result.day6Metrics.guardrail_blocks ?? "—"}</p>
+                          </div>
+                        </div>
+                      </section>
+                    )}
+                  </>
+                )}
+
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Docker instructions">
+                  <h2 className="flex items-center gap-2 text-base font-bold text-slate-900"><Terminal size={18} className="text-[var(--primary)]" /> Docker instructions</h2>
+                  <ol className="mt-4 space-y-4">
+                    {DOCKER_STEPS.map((step, i) => (
+                      <li key={step.code} className="flex flex-col gap-2">
+                        <p className="text-sm font-bold text-slate-900"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--primary-soft)] text-xs text-[var(--primary-strong)]">{i + 1}</span>{step.label}</p>
+                        <p className="pl-8 text-[13px] leading-5 text-slate-600">{step.description}</p>
+                        <div className="ml-8 flex items-center gap-2 rounded-xl bg-slate-950 px-3 py-2.5">
+                          <code className="min-w-0 flex-1 text-[13px] text-slate-100" style={{ overflowWrap: "anywhere" }}>{step.code}</code>
                           <button
                             type="button"
-                            onClick={() => copyMessage(message)}
-                            className="ml-auto flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-50"
+                            onClick={() => copyCode(step.code)}
+                            className="flex shrink-0 items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
+                            aria-label={`Copy ${step.label}`}
                           >
-                            {copiedId === message.id ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                            {copiedId === message.id ? "Copied" : "Copy"}
+                            {copiedCode === step.code ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                            {copiedCode === step.code ? "Copied" : "Copy"}
                           </button>
                         </div>
-                      )}
-
-                      {(message.sources ?? []).length > 0 && (
-                        <div className="mt-3 space-y-2">
-                          <p className="flex items-center gap-1.5 text-xs font-bold text-slate-500"><BookOpen size={14} /> Sources</p>
-                          {message.sources!.map((source, idx) => (
-                            <SourceItem key={`${message.id}-${idx}`} source={source} index={idx} />
-                          ))}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto bg-[#f8fafc] px-3 py-5 thin-scroll sm:px-5 lg:px-8">
+                <div className="mx-auto flex max-w-[860px] flex-col gap-4">
+                  {messages.map((message) => {
+                    const isUser = message.role === "user";
+                    if (isUser) {
+                      return (
+                        <div key={message.id} className="flex justify-end">
+                          <div className="max-w-[88%] rounded-2xl rounded-br-md bg-[var(--primary)] px-4 py-3 text-white shadow-sm sm:max-w-[75%]">
+                            <p className="whitespace-pre-wrap text-[15px] leading-6" style={{ overflowWrap: "anywhere" }}>{message.text}</p>
+                            <p className="mt-2 text-right text-[11px] text-teal-100">{formatTime(message.timestamp)}</p>
+                          </div>
                         </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+                      );
+                    }
+                    return (
+                      <div key={message.id} className="flex justify-start">
+                        <div className={`max-w-[94%] rounded-2xl rounded-bl-md border px-4 py-3 shadow-sm sm:max-w-[88%] ${message.isError ? "border-red-200 bg-red-50" : "border-slate-200 bg-white"}`}>
+                          <p className="mb-2 flex items-center gap-2 text-xs font-bold text-slate-500">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--primary-soft)] text-[var(--primary-strong)]">AI</span>
+                            {activeDay.title} Assistant
+                            <span className="font-normal text-slate-400">{formatTime(message.timestamp)}</span>
+                          </p>
+                          <div className="whitespace-pre-wrap text-[15px] leading-7 text-slate-800">
+                            {renderAnswer(message.text)}
+                          </div>
 
-              {loading && (
-                <div className="flex justify-start" aria-live="polite">
-                  <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                    <span className="flex items-center gap-1" aria-hidden="true"><span className="thinking-dot" /><span className="thinking-dot" /><span className="thinking-dot" /></span>
-                    <span className="text-sm font-medium text-slate-600">Thinking…</span>
+                          {!message.isError && (
+                            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs">
+                              <span className={`rounded-full px-2.5 py-1 font-bold ring-1 ${routeStyle(message.route)}`}>{message.route ?? "needs_docs"}</span>
+                              {selectedDay === 6 && day6Badge(message) && (
+                                <span className={`rounded-full px-2.5 py-1 font-bold ring-1 ${day6Badge(message)?.className}`}>{day6Badge(message)?.label}</span>
+                              )}
+                              <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">Attempts: {message.attempts ?? 1}</span>
+                              <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">Relevant: {message.relevantCount ?? 0}</span>
+                              <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">Sources: {(message.sources ?? []).length}</span>
+                              <button
+                                type="button"
+                                onClick={() => copyMessage(message)}
+                                className="ml-auto flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-50"
+                              >
+                                {copiedId === message.id ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                                {copiedId === message.id ? "Copied" : "Copy"}
+                              </button>
+                            </div>
+                          )}
+
+                          {(message.sources ?? []).length > 0 && (
+                            <div className="mt-3 space-y-2">
+                              <p className="flex items-center gap-1.5 text-xs font-bold text-slate-500"><BookOpen size={14} /> Sources</p>
+                              {message.sources!.map((source, idx) => (
+                                <SourceItem key={`${message.id}-${idx}`} source={source} index={idx} />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {loading && (
+                    <div className="flex justify-start" aria-live="polite">
+                      <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                        <span className="flex items-center gap-1" aria-hidden="true"><span className="thinking-dot" /><span className="thinking-dot" /><span className="thinking-dot" /></span>
+                        <span className="text-sm font-medium text-slate-600">Thinking…</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="shrink-0 border-t border-slate-200 bg-white px-3 pb-3 pt-3 sm:px-5 lg:px-8">
+                <div className="mx-auto max-w-[860px]">
+                  <div className="flex flex-wrap gap-2 pb-3">
+                    {examples.map((example) => (
+                      <button
+                        key={example}
+                        type="button"
+                        disabled={loading}
+                        onClick={() => sendQuestion(example)}
+                        className="max-w-full rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-medium text-slate-700 hover:border-teal-200 hover:bg-[var(--primary-soft)] disabled:opacity-50"
+                        style={{ overflowWrap: "anywhere" }}
+                      >
+                        {example}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-end gap-2">
+                    <label className="min-w-0 flex-1">
+                      <span className="sr-only">Ask {activeDay.title}</span>
+                      <textarea
+                        ref={textareaRef}
+                        value={input}
+                        disabled={loading}
+                        onChange={(e) => setInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && !e.shiftKey) {
+                            e.preventDefault();
+                            sendQuestion();
+                          }
+                        }}
+                        rows={2}
+                        placeholder={`Ask ${activeDay.title}…`}
+                        className="block max-h-[140px] min-h-[52px] w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-[15px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-[var(--primary)] focus:ring-2 focus:ring-teal-100 disabled:bg-slate-50"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => sendQuestion()}
+                      disabled={!canSend}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-white shadow-sm hover:bg-[var(--primary-strong)] disabled:bg-slate-300 disabled:shadow-none"
+                      aria-label="Send message"
+                    >
+                      <ArrowUp size={20} />
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-500">
+                    <span>Enter to send · Shift + Enter for newline</span>
+                    <span>{input.length} characters</span>
                   </div>
                 </div>
-              )}
-            </div>
-          </div>
-
-          <div className="shrink-0 border-t border-slate-200 bg-white px-3 pb-3 pt-3 sm:px-5 lg:px-8">
-            <div className="mx-auto max-w-[860px]">
-              <div className="flex flex-wrap gap-2 pb-3">
-                {examples.map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    disabled={loading}
-                    onClick={() => sendQuestion(example)}
-                    className="max-w-full rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-medium text-slate-700 hover:border-teal-200 hover:bg-[var(--primary-soft)] disabled:opacity-50"
-                    style={{ overflowWrap: "anywhere" }}
-                  >
-                    {example}
-                  </button>
-                ))}
               </div>
-              <div className="flex items-end gap-2">
-                <label className="min-w-0 flex-1">
-                  <span className="sr-only">Ask {activeDay.title}</span>
-                  <textarea
-                    ref={textareaRef}
-                    value={input}
-                    disabled={loading}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        sendQuestion();
-                      }
-                    }}
-                    rows={2}
-                    placeholder={`Ask ${activeDay.title}…`}
-                    className="block max-h-[140px] min-h-[52px] w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-[15px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-[var(--primary)] focus:ring-2 focus:ring-teal-100 disabled:bg-slate-50"
-                  />
-                </label>
-                <button
-                  type="button"
-                  onClick={() => sendQuestion()}
-                  disabled={!canSend}
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-white shadow-sm hover:bg-[var(--primary-strong)] disabled:bg-slate-300 disabled:shadow-none"
-                  aria-label="Send message"
-                >
-                  <ArrowUp size={20} />
-                </button>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-500">
-                <span>Enter to send · Shift + Enter for newline</span>
-                <span>{input.length} characters</span>
-              </div>
-            </div>
-          </div>
+            </>
+          )}
         </main>
       </div>
 

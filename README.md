@@ -1,8 +1,8 @@
-# RAG Java Spring AI — Day 1 to Day 5
+# RAG Java Spring AI — Day 1 to Day 7
 
 Java Spring AI RAG over ISB docs in `D:\ISB-New`.
 Same ingest as Python: 600-char chunks, 100 overlap, clean whitespace.
-One Chroma DB, only collection name changes per day: `day-1`, `day-2`, `day-3`, `day-4`, `day-5`.
+One Chroma DB, only collection name changes per day: `day-1` through `day-6`.
 
 | Day | What it does |
 | --- | --- |
@@ -11,6 +11,8 @@ One Chroma DB, only collection name changes per day: `day-1`, `day-2`, `day-3`, 
 | Day 3 | Corrective RAG — LLM checks docs, auto-rewrite and re-search, not just give up |
 | Day 4 | Eval + History — `chat_history`, corrective with meta, attempts, relevant count |
 | Day 5 | Agentic RAG — router `greeting / follow_up / needs_docs`, memory last 3 chats, max 5 steps |
+| Day 6 | Production RAG — guardrails, semantic cache, observability, fallback |
+| Day 7 | Final evaluation across Day 1–6, plus Docker deployment |
 
 ## Stack
 
@@ -91,10 +93,10 @@ Chroma 1.x + Spring AI needs real UUIDs. Pre-creating avoids the UUID bug.
 
 ```powershell
 D:\venv\Scripts\Activate.ps1
-python -c "import chromadb; c=chromadb.HttpClient(host='127.0.0.1', port=8000); [print(c.get_or_create_collection(n).id, n) for n in ['day-1','day-2','day-3','day-4','day-5']]"
+python -c "import chromadb; c=chromadb.HttpClient(host='127.0.0.1', port=8000); [print(c.get_or_create_collection(n).id, n) for n in ['day-1','day-2','day-3','day-4','day-5','day-6']]"
 ```
 
-Pass: prints 5 UUIDs, one per collection.
+Pass: prints 6 UUIDs, one per collection.
 
 To delete a partial collection and start clean (e.g. after a 422 crash on day-5):
 
@@ -124,7 +126,7 @@ Check health:
 curl http://localhost:8080/health
 ```
 
-Pass: `{"status":"UP","service":"rag-java-spring-ai day1-day5"}`
+Pass: `{"status":"UP","service":"rag-java-spring-ai day1-day7"}`
 
 ## 4. React Chat UI
 
@@ -161,7 +163,7 @@ mvn clean package
 java -jar target\rag-java-spring-ai-0.0.1-SNAPSHOT.jar
 ```
 
-The jar contains both UI at `/` and API at `/day5/ask`.
+The jar contains both UI at `/` and API endpoints through `/day7/eval`.
 
 ## 5. API
 
@@ -174,8 +176,11 @@ Base URL: `http://localhost:8080`
 | `POST /day3/ask` | `{"question":"..."}` | same |
 | `POST /day4/ask` | `{"question":"..."}` | same, with `relevantCount`, `attempts`, `route` |
 | `POST /day5/ask` | `{"question":"..."}` | same, with `route` = `greeting` / `follow_up` / `needs_docs` |
+| `POST /day6/ask` | `{"question":"..."}` | same, with Day 6 guardrail/cache metadata |
+| `GET /day6/metrics` | — | Day 6 request and cache metrics |
+| `GET /day7/eval` | — | Evaluation summary/results for Day 1–6 |
 | `POST /eval` | — | eval results map |
-| `GET /health` | — | `{"status":"UP"}` |
+| `GET /health` | — | service health and supported day range |
 
 Example (PowerShell):
 
@@ -183,6 +188,18 @@ Example (PowerShell):
 $body = @{question="what chinese did in AI or alibaba"} | ConvertTo-Json
 Invoke-RestMethod -Uri http://localhost:8080/day5/ask -Method Post -ContentType "application/json" -Body $body
 ```
+
+## Docker deployment
+
+Set `NVIDIA_API_KEY` in the shell environment, and optionally set `RAG_DOCS_PATH` to the host folder containing PDFs. The document path defaults to `./docs` and is mounted read-only in the API container.
+
+```powershell
+$env:NVIDIA_API_KEY = "<your NVIDIA API key>"
+$env:RAG_DOCS_PATH = "D:/ISB-New"
+docker compose -f Docker-Compose.yml up --build
+```
+
+The API is available at `http://localhost:8080`, and Chroma at `http://localhost:8000`. The Day 7 UI runs `GET /day7/eval`, which executes the final evaluation across Days 1–6.
 
 ## 6. Test Day 5 — pass criteria
 
@@ -228,11 +245,11 @@ D:\Projects\Visual-Studio-Workspace\rag_java_spring_ai_cloud_embedding\
   src\main\java\com\rag\
     config\AiConfig.java                   # HTTP/1.1 + ChromaApi 3-arg constructor
     config\CorsConfig.java                 # CORS for separate UI (Option B)
-    controller\RagController.java          # /day1/ask ... /day5/ask, /eval, /health
+    controller\RagController.java          # /day1/ask ... /day6/ask, /day7/eval, /eval, /health
     dto\AskRequest.java / AskResponse.java
     service\IngestService.java             # getOrCreateStore + afterPropertiesSet + 600/100 chunks
     service\NvidiaEmbeddingModel.java      # nemotron-3.5-embed-8b, 422 split-to-singles
-    service\Day1Service.java ... Day5Service.java
+    service\Day1Service.java ... Day6Service.java, Day7EvalService.java
   src\main\resources\
     application.properties                 # NVIDIA_API_KEY, docs dir, Chroma host/port
     static\index.html                      # React Chat UI (Option A)
