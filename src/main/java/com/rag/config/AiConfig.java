@@ -10,7 +10,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.net.http.HttpClient;
 
 /**
@@ -20,6 +22,7 @@ import java.net.http.HttpClient;
  *    Force HTTP/1.1 for ALL RestClient calls (Chroma + NVIDIA).
  * 2. Spring AI 1.0.0+ ChromaApi has NO 1-arg constructor.
  *    Required: ChromaApi(String baseUrl, RestClient.Builder restClientBuilder, ObjectMapper objectMapper)
+ * 3. Docker service hosts such as "chroma" need an HTTP scheme before ChromaApi parses the URL.
  */
 @Configuration
 public class AiConfig {
@@ -56,7 +59,17 @@ public class AiConfig {
             @Value("${spring.ai.vectorstore.chroma.client.port:8000}") int port,
             RestClient.Builder restClientBuilder,
             ObjectMapper objectMapper) {
-        String baseUrl = host.endsWith("/") ? host.substring(0, host.length() - 1) : host;
-        return new ChromaApi(baseUrl + ":" + port, restClientBuilder, objectMapper);
+        String baseUrl = host.trim();
+        if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
+            baseUrl = "http://" + baseUrl;
+        }
+        while (baseUrl.endsWith("/")) {
+            baseUrl = baseUrl.substring(0, baseUrl.length() - 1);
+        }
+        URI uri = URI.create(baseUrl);
+        if (uri.getPort() < 0) {
+            baseUrl = UriComponentsBuilder.fromUri(uri).port(port).build().toUriString();
+        }
+        return new ChromaApi(baseUrl, restClientBuilder, objectMapper);
     }
 }

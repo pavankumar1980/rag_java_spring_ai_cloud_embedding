@@ -233,7 +233,7 @@ Invoke-RestMethod -Uri http://localhost:8080/day4/ask -Method Post -ContentType 
 | `Invalid HTTP request` / Chroma closes connection | Java negotiated HTTP/2, Chroma Rust only HTTP/1.1 | `AiConfig.java` forces `HttpClient.Version.HTTP_1_1` |
 | `422 input rejected by content safety screening` | One chunk in a batch of 10 flagged by NVIDIA safety | `NvidiaEmbeddingModel.java` splits batch to singles on 422, gives bad chunk a zero vector, saves other 9. Do NOT retry same batch. Delete partial collection and re-ingest, see Section 2 |
 | `Access denied` on `Rename-Item chroma_db` | Chroma still running, SQLite file locked | `Ctrl + C` in Chroma + Spring windows, check `netstat -ano \| findstr :8000` is empty, then rename |
-| `Comparison method violates its general contract!` | Sorting with NaN scores, warning only | Ignore, ingest continues |
+| `Comparison method violates its general contract!` during PDF ingest | PDF layout sorting can fail on malformed text-position order | Ingestion uses PDFBox `PDFTextStripper` without layout sorting |
 | CORS error in browser | UI on different origin, no CORS config | Add `CorsConfig.java` OR serve UI from `src/main/resources/static/` (Option A) |
 | Probe says `already in Chroma, skipping ingest` but DB is partial | Probe only checks if any doc exists | Delete that collection and re-ingest, see Section 2 |
 

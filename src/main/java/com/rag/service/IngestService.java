@@ -1,5 +1,8 @@
 package com.rag.service;
 
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chroma.vectorstore.ChromaApi;
@@ -10,9 +13,8 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
-import org.springframework.core.io.FileSystemResource;
 
+import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -76,7 +78,11 @@ public class IngestService {
         } catch (Exception e) {
             log.warn("[DB] Probe failed, will ingest: {}", e.getMessage());
         }
-        ingestIfNeeded(collectionName, store);
+        try {
+            ingestIfNeeded(collectionName, store);
+        } catch (Exception e) {
+            log.error("[DB] Ingest failed for {}", collectionName, e);
+        }
         cache.put(collectionName, store);
         return store;
     }
@@ -107,11 +113,7 @@ public class IngestService {
         List<Document> allDocs = new ArrayList<>();
         for (Path pdf : pdfs) {
             try {
-                PagePdfDocumentReader reader = new PagePdfDocumentReader(new FileSystemResource(pdf.toFile()));
-                List<Document> pages = reader.read();
-                StringBuilder full = new StringBuilder();
-                for (Document pg : pages) full.append(pg.getText()).append(" ");
-                String cleaned = clean(full.toString());
+                String cleaned = clean(readPdfText(pdf));
                 if (cleaned.isBlank()) continue;
                 List<String> chunks = chunkText(cleaned, 600, 100);
                 String rel = docsPath.relativize(pdf).toString().replace("\\", "/");
@@ -131,10 +133,22 @@ public class IngestService {
         // Batch add 10 at a time like Python - each batch = 1 NVIDIA embed call
         for (int i = 0; i < allDocs.size(); i += 10) {
             List<Document> batch = allDocs.subList(i, Math.min(i + 10, allDocs.size()));
-            store.add(batch);
-            System.out.println("  Batch " + (i / 10 + 1) + "...");
+            try {
+                store.add(batch);
+                System.out.println("  Batch " + (i / 10 + 1) + "...");
+            } catch (Exception e) {
+                log.error("[DB] Batch {} failed, skipping {} docs", (i / 10 + 1), batch.size(), e);
+            }
         }
         System.out.println("[DB] Done. Total in " + collectionName + ": " + allDocs.size());
+    }
+
+    private String readPdfText(Path pdf) throws IOException {
+        try (PDDocument document = Loader.loadPDF(pdf.toFile())) {
+            PDFTextStripper stripper = new PDFTextStripper();
+            stripper.setSortByPosition(false);
+            return stripper.getText(document);
+        }
     }
 
     public String clean(String t) {
