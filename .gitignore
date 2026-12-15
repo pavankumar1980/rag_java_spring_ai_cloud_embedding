@@ -5,3 +5,9 @@ chroma_db_backup_chroma1x_2/
 chat_history.json
 day6_cache.json
 .env
+node_modules/
+*.tsbuildinfo
+data/
+src/main/resources/static/assets/
+rag_java.log.*.gz
+eval_day7_results.json

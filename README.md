@@ -181,6 +181,13 @@ Base URL: `http://localhost:8080`
 | `GET /day7/eval` | — | Evaluation summary/results for Day 1–6 |
 | `POST /eval` | — | eval results map |
 | `GET /health` | — | service health and supported day range |
+| `POST /day6/sync` | — | Sync source documents once, then copy vectors to all collections |
+| `GET /day6/sync-status` | — | Ingestion manifest status |
+| `GET /day6/collections` | — | Chroma chunk counts by collection |
+
+The assignment workflow starts with `POST /api/assignment/start` (multipart form), polls `GET /api/assignment/status/{jobId}`, then retrieves the draft, audit, or generated file from the corresponding `/api/assignment/.../{jobId}` endpoint. Optional rubric and template files are supported.
+
+Destructive `POST /day6/resync` and `/day6/resync-single/{collection}` operations are disabled by default. Set `RAG_SYNC_ALLOW_DESTRUCTIVE=true` only when intentionally rebuilding collections.
 
 Example (PowerShell):
 
@@ -196,10 +203,12 @@ Set `NVIDIA_API_KEY` in the shell environment, and optionally set `RAG_DOCS_PATH
 ```powershell
 $env:NVIDIA_API_KEY = "<your NVIDIA API key>"
 $env:RAG_DOCS_PATH = "D:/ISB-New"
-docker compose -f Docker-Compose.yml up --build
+docker compose -f docker-compose.yml up --build
 ```
 
 The API is available at `http://localhost:8080`, and Chroma at `http://localhost:8000`. The Day 7 UI runs `GET /day7/eval`, which executes the final evaluation across Days 1–6.
+
+The API has no authentication; do not expose it to untrusted networks.
 
 ## 6. Test Day 5 — pass criteria
 

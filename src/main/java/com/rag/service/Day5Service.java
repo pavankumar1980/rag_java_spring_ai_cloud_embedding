@@ -13,7 +13,7 @@ import java.util.*;
 /**
  * DAY 5 - Agentic RAG
  * Python Day5_final_day5.py equivalent.
- * Collection day-5. ONE Chroma DB, only collection name changes.
+ * Collection day-5 (overridable via collectionName(), Day6 overrides to day-6).
  * Router: needs_docs / follow_up / greeting. Memory: last 3 chats.
  * Agent loop: max 5 steps, agent_decide() chooses answer or search again.
  */
@@ -25,6 +25,17 @@ public class Day5Service extends Day4Service {
 
     public Day5Service(LlmService llmService, IngestService ingestService, Bm25Service bm25Service, RerankService rerankService) {
         super(llmService, ingestService, bm25Service, rerankService);
+    }
+
+    /**
+     * FIX 2026-12-15: collection was hardcoded as "day-5" inside askDay5WithMeta().
+     * Day6Service extends Day5Service and calls super.askDay5WithMeta(), so Day 6
+     * was ALSO searching day-5 (empty after docker down -v) while Sync filled day-6.
+     * Result: Merged 0 -> 0, NO_DOCS forever, no matter how many times you resynced day-6.
+     * Now overridable: Day5 -> day-5, Day6 -> day-6 (see Day6Service).
+     */
+    protected String collectionName() {
+        return "day-5";
     }
 
     public Map<String, Object> routerDay5(String question, List<Map<String, Object>> history) {
@@ -112,7 +123,8 @@ public class Day5Service extends Day4Service {
             return rec;
         }
 
-        String collection = "day-5";
+        String collection = collectionName();
+        System.out.println("[DB] Using collection: " + collection);
         getStore(collection);
 
         // Build search queries, with memory for follow-up

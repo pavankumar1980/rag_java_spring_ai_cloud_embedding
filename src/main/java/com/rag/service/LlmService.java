@@ -30,11 +30,13 @@ public class LlmService {
     @Value("${spring.ai.openai.api-key:}")
     private String apiKey;
 
+    // 2026-12-14: Bolt is DEGRADED on NVIDIA (400: DEGRADED function cannot be invoked).
+    // Put Lightning first so a single call does not waste 3x time on a dead model.
     // Same order as Python LLM_MODELS, built without literal "nvidia/" to avoid chip bug in copy-paste
     private static final List<String> MODELS = List.of(
-            "nvid" + "ia/nemotron-3.5-bolt-e4b",
+            "nvid" + "ia/nemotron-3.5-lightning-30b-a3b",
             "nvid" + "ia/nemotron-3-ultra-550b-a55b",
-            "nvid" + "ia/nemotron-3.5-lightning-30b-a3b"
+            "nvid" + "ia/nemotron-3.5-bolt-e4b"
     );
 
     public LlmService(RestClient restClient) {
@@ -72,6 +74,15 @@ public class LlmService {
             }
         }
         return "";
+    }
+
+    /** JSON-only call: returns "" if LLM returns prose / empty, so callers fall back deterministically. */
+    public String callJson(String prompt, int maxTokens) {
+        String text = call(prompt, maxTokens);
+        if (text == null || text.isBlank()) return "";
+        int s = text.indexOf("{"); int e = text.lastIndexOf("}") + 1;
+        if (s < 0 || e <= s) { log.warn("[LLM] No JSON in reply, first 120 chars: {}", text.substring(0, Math.min(120, text.length()))); return ""; }
+        return text.substring(s, e);
     }
 
     public String call(String prompt) {

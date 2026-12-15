@@ -43,84 +43,43 @@ public class RagController {
 
     @PostMapping("/day1/ask")
     public AskResponse day1(@RequestBody AskRequest req) {
-        String ans = day1Service.askDay1(req.question());
-        return new AskResponse(ans, List.of(), 0, 1, "needs_docs", "OK");
+        return new AskResponse(day1Service.askDay1(req.question()), List.of(), 0, 1, "needs_docs", "OK");
     }
-
     @PostMapping("/day2/ask")
     public AskResponse day2(@RequestBody AskRequest req) {
-        String ans = day2Service.askDay2(req.question());
-        return new AskResponse(ans, List.of(), 0, 1, "needs_docs", "OK");
+        return new AskResponse(day2Service.askDay2(req.question()), List.of(), 0, 1, "needs_docs", "OK");
     }
-
     @PostMapping("/day3/ask")
     public AskResponse day3(@RequestBody AskRequest req) {
-        String ans = day3Service.askDay3(req.question());
-        return new AskResponse(ans, List.of(), 0, 3, "needs_docs", "OK");
+        return new AskResponse(day3Service.askDay3(req.question()), List.of(), 0, 3, "needs_docs", "OK");
     }
-
     @PostMapping("/day4/ask")
     public AskResponse day4(@RequestBody AskRequest req) {
         Map<String, Object> meta = day4Service.askDay4WithMeta(req.question());
-        @SuppressWarnings("unchecked")
-        List<String> sources = (List<String>) meta.getOrDefault("sources", List.of());
-        return new AskResponse(
-                String.valueOf(meta.get("answer")),
-                sources,
-                (int) meta.getOrDefault("relevant_count", 0),
-                (int) meta.getOrDefault("attempts", 1),
-                String.valueOf(meta.getOrDefault("route", "needs_docs")),
-                String.valueOf(meta.getOrDefault("status", "OK"))
-        );
+        @SuppressWarnings("unchecked") List<String> s = (List<String>) meta.getOrDefault("sources", List.of());
+        return new AskResponse(String.valueOf(meta.get("answer")), s, (int) meta.getOrDefault("relevant_count", 0), (int) meta.getOrDefault("attempts", 1), String.valueOf(meta.getOrDefault("route", "needs_docs")), String.valueOf(meta.getOrDefault("status", "OK")));
     }
-
     @PostMapping("/day5/ask")
     public AskResponse day5(@RequestBody AskRequest req) {
         Map<String, Object> meta = day5Service.askDay5WithMeta(req.question());
-        @SuppressWarnings("unchecked")
-        List<String> sources = (List<String>) meta.getOrDefault("sources", List.of());
-        return new AskResponse(
-                String.valueOf(meta.get("answer")),
-                sources,
-                (int) meta.getOrDefault("relevant_count", 0),
-                (int) meta.getOrDefault("attempts", 1),
-                String.valueOf(meta.getOrDefault("route", "needs_docs")),
-                String.valueOf(meta.getOrDefault("status", "OK"))
-        );
+        @SuppressWarnings("unchecked") List<String> s = (List<String>) meta.getOrDefault("sources", List.of());
+        return new AskResponse(String.valueOf(meta.get("answer")), s, (int) meta.getOrDefault("relevant_count", 0), (int) meta.getOrDefault("attempts", 1), String.valueOf(meta.getOrDefault("route", "needs_docs")), String.valueOf(meta.getOrDefault("status", "OK")));
     }
-
     @PostMapping("/day6/ask")
     public AskResponse day6(@RequestBody AskRequest req) {
         Map<String, Object> meta = day6Service.askDay6WithMeta(req.question());
-        @SuppressWarnings("unchecked")
-        List<String> sources = (List<String>) meta.getOrDefault("sources", List.of());
-        return new AskResponse(
-                String.valueOf(meta.get("answer")),
-                sources,
-                (int) meta.getOrDefault("relevant_count", 0),
-                (int) meta.getOrDefault("attempts", 1),
-                String.valueOf(meta.getOrDefault("route", "needs_docs")),
-                String.valueOf(meta.getOrDefault("status", "OK"))
-        );
+        @SuppressWarnings("unchecked") List<String> s = (List<String>) meta.getOrDefault("sources", List.of());
+        return new AskResponse(String.valueOf(meta.get("answer")), s, (int) meta.getOrDefault("relevant_count", 0), (int) meta.getOrDefault("attempts", 1), String.valueOf(meta.getOrDefault("route", "needs_docs")), String.valueOf(meta.getOrDefault("status", "OK")));
     }
-
     @GetMapping("/day6/metrics")
-    public Map<String, Object> day6Metrics() {
-        return day6Service.getMetrics();
-    }
+    public Map<String, Object> day6Metrics() { return day6Service.getMetrics(); }
 
     @PostMapping("/eval")
-    public Map<String, Object> eval() {
-        return evalService.runEval();
-    }
+    public Map<String, Object> eval() { return evalService.runEval(); }
 
     @GetMapping("/day7/eval")
-    public Map<String, Object> day7Eval() {
-        return day7EvalService.runEvalAll();
-    }
+    public Map<String, Object> day7Eval() { return day7EvalService.runEvalAll(); }
 
     @GetMapping("/health")
-    public Map<String, String> health() {
-        return Map.of("status", "UP", "service", "rag-java-spring-ai day1-day7");
-    }
+    public Map<String, String> health() { return Map.of("status", "UP", "service", "rag-java-spring-ai day1-day7"); }
 }

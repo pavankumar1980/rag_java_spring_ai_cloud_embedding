@@ -1,0 +1,14 @@
+target/
+.git/
+**/.vite/
+node_modules/
+*.log
+.env
+data/
+chroma_db*/
+rag_java.log.*.gz
+chat_history.json
+day6_cache.json
+eval_day7_results.json
+# OS metadata
+.DS_Store

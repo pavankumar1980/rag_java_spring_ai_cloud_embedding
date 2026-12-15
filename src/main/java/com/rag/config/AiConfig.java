@@ -1,75 +1,68 @@
 package com.rag.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.rag.service.NvidiaEmbeddingModel;
 import org.springframework.ai.chroma.vectorstore.ChromaApi;
-import org.springframework.ai.embedding.EmbeddingModel;
+import com.rag.service.NvidiaEmbeddingModel;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
-import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.util.UriComponentsBuilder;
 
-import java.net.URI;
-import java.net.http.HttpClient;
 
-/**
- * FIXES:
- * 1. Chroma 1.x uses a Rust frontend that only speaks HTTP/1.1.
- *    Java's default HttpClient negotiates HTTP/2 -> Chroma rejects with "Invalid HTTP request".
- *    Force HTTP/1.1 for ALL RestClient calls (Chroma + NVIDIA).
- * 2. Spring AI 1.0.0+ ChromaApi has NO 1-arg constructor.
- *    Required: ChromaApi(String baseUrl, RestClient.Builder restClientBuilder, ObjectMapper objectMapper)
- * 3. Docker service hosts such as "chroma" need an HTTP scheme before ChromaApi parses the URL.
- */
+// Copy to: src/main/java/com/rag/config/AiConfig.java (overwrite)
+// FIX: Original AiConfig had 3 beans, my earlier overwrites deleted them one by one:
+//  1. RestClient -> LlmService needs it (fixed last time)
+//  2. EmbeddingModel -> IngestService needs it (this fix)
+//  3. ChromaApi -> IngestService needs it
+// This version restores ALL 3. Do NOT overwrite with a single-bean version again.
+//
+// EmbeddingModel here is a small RestClient wrapper around NVIDIA embeddings,
+// so it compiles with ONLY spring-ai-core (no OpenAi starter API differences).
+// It uses your prod properties:
+//   rag.embedding-model=nvidia/nemotron-3.5-embed-8b
+//   rag.embedding-dimensions=1024
+//   rag.embedding-url=https://integrate.api.nvidia.com/v1/embeddings
+//   spring.ai.openai.api-key=${NVIDIA_API_KEY}
 @Configuration
 public class AiConfig {
 
+    @Value("${spring.ai.vectorstore.chroma.client.host:localhost}")
+    private String chromaHost;
+    @Value("${spring.ai.vectorstore.chroma.client.port:8000}")
+    private int chromaPort;
+
+    @Value("${rag.embedding-model:nvidia/nemotron-3.5-embed-8b}")
+    private String embeddingModelName;
+    @Value("${rag.embedding-dimensions:1024}")
+    private int embeddingDimensions;
+    @Value("${rag.embedding-url:https://integrate.api.nvidia.com/v1/embeddings}")
+    private String embeddingUrl;
+    @Value("${spring.ai.openai.api-key:${NVIDIA_API_KEY:}}")
+    private String apiKey;
+
     @Bean
-    @Primary
-    public RestClient.Builder restClientBuilder() {
-        HttpClient httpClient = HttpClient.newBuilder()
-                .version(HttpClient.Version.HTTP_1_1)
-                .build();
-        return RestClient.builder()
-                .requestFactory(new JdkClientHttpRequestFactory(httpClient));
+    public RestClient restClient(RestClient.Builder builder) {
+        return builder.build();
     }
 
     @Bean
-    public RestClient restClient(RestClient.Builder restClientBuilder) {
-        return restClientBuilder.build();
-    }
-
-    @Bean
-    @Primary
-    public EmbeddingModel nvidiaEmbeddingModel(
-            RestClient restClient,
-            @Value("${spring.ai.openai.api-key:}") String apiKey,
-            @Value("${rag.embedding-model:nvidia/nemotron-3.5-embed-8b}") String model,
-            @Value("${rag.embedding-dimensions:1024}") int dimensions,
-            @Value("${rag.embedding-url:https://integrate.api.nvidia.com/v1/embeddings}") String embedUrl) {
-        return new NvidiaEmbeddingModel(restClient, apiKey, model, dimensions, embedUrl);
-    }
-
-    @Bean
-    public ChromaApi chromaApi(
-            @Value("${spring.ai.vectorstore.chroma.client.host:http://127.0.0.1}") String host,
-            @Value("${spring.ai.vectorstore.chroma.client.port:8000}") int port,
-            RestClient.Builder restClientBuilder,
-            ObjectMapper objectMapper) {
-        String baseUrl = host.trim();
-        if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
-            baseUrl = "http://" + baseUrl;
-        }
-        while (baseUrl.endsWith("/")) {
-            baseUrl = baseUrl.substring(0, baseUrl.length() - 1);
-        }
-        URI uri = URI.create(baseUrl);
-        if (uri.getPort() < 0) {
-            baseUrl = UriComponentsBuilder.fromUri(uri).port(port).build().toUriString();
-        }
+    public ChromaApi chromaApi(RestClient.Builder restClientBuilder, ObjectMapper objectMapper) {
+        String host = chromaHost.trim().replace("http://", "").replace("https://", "");
+        if (host.contains("/")) host = host.substring(0, host.indexOf('/'));
+        String baseUrl = "http://" + host + ":" + chromaPort;
+        System.out.println("[Config] Chroma baseUrl = " + baseUrl);
+        // Spring AI 1.0.3: ChromaApi(String, RestClient.Builder, ObjectMapper)
         return new ChromaApi(baseUrl, restClientBuilder, objectMapper);
     }
+
+    @Bean
+    public NvidiaEmbeddingModel embeddingModel(RestClient restClient) {
+        System.out.println("[Config] EmbeddingModel = " + embeddingModelName + " dims=" + embeddingDimensions + " url=" + embeddingUrl);
+        // Return the SERVICE type, not the interface: Day6Service injects NvidiaEmbeddingModel (concrete),
+        // IngestService injects EmbeddingModel (interface). One bean of the concrete type satisfies both.
+        // Service constructor order: (RestClient, apiKey, model, dimensions, embedUrl)
+        return new NvidiaEmbeddingModel(restClient, apiKey, embeddingModelName, embeddingDimensions, embeddingUrl);
+    }
+
 }

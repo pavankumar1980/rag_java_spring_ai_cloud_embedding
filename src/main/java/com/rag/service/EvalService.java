@@ -8,8 +8,8 @@ import java.io.File;
 import java.util.*;
 
 /**
- * DAY 4 EVAL - Python eval.py equivalent.
- * Runs 10 questions, PASS if answer contains expected keyword, writes eval_results.json
+ * DAY 4 EVAL - FIXED for Docker: @Qualifier for Day4Service.
+ * Day5 extends Day4, Day6 extends Day5, so without @Qualifier Spring sees multiple beans for Day4Service.
  */
 @Service
 public class EvalService {

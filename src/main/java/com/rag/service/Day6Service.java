@@ -75,6 +75,16 @@ public class Day6Service extends Day5Service {
         loadCache();
     }
 
+    /**
+     * FIX 2026-12-15: Day 6 must search day-6, not day-5.
+     * Without this, super.askDay5WithMeta() searched day-5 (empty) while
+     * POST /day6/sync filled day-6 -> Merged 0 -> 0, NO_DOCS.
+     */
+    @Override
+    protected String collectionName() {
+        return "day-6";
+    }
+
     // ---------- GUARDRAILS ----------
     public String[] redactPii(String text) {
         String out = text; List<String> found = new ArrayList<>();
